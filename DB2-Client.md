@@ -24,13 +24,11 @@ When .profile gets executed it will establish the environment for the user postg
 * to ensure postgres database engine is able to locate required shared object libraries and knows some crutial environment variables, we copied `/usr/lib/systemd/system/postgresql-xx.service` to `/etc/systemd/system` and modified it
 * add the following lines to the `/etc/systemd/system/postgresql-xx.service` file
 
-`
-Environment=LD_LIBRARY_PATH=/usr/pgsql-xx/lib:/var/lib/pgsql/sqllib/lib64:/var/lib/pgsql/sqllib/lib64/gskit:/var/lib/pgsql/sqllib/lib32
-Environment=DB2INSTANCE=postgres
-Environment=DB2_HOME=/var/lib/pgsql/sqllib
-Environment=DB2LIB=/var/lib/pgsql/sqllib/lib
-Environment=PATH=/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/usr/pgsql-xx/bin:/var/lib/pgsql/sqllib/bin:/var/lib/pgsql/sqllib/adm:/var/lib/pgsql/sqllib/misc:/var/lib/pgsql/sqllib/gskit/bin
-`
+    Environment=LD_LIBRARY_PATH=/usr/pgsql-xx/lib:/var/lib/pgsql/sqllib/lib64:/var/lib/pgsql/sqllib/lib64/gskit:/var/lib/pgsql/sqllib/lib32
+    Environment=DB2INSTANCE=postgres
+    Environment=DB2_HOME=/var/lib/pgsql/sqllib
+    Environment=DB2LIB=/var/lib/pgsql/sqllib/lib
+    Environment=PATH=/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/usr/pgsql-xx/bin:/var/lib/pgsql/sqllib/bin:/var/lib/pgsql/sqllib/adm:/var/lib/pgsql/sqllib/misc:/var/lib/pgsql/sqllib/gskit/bin
 
 * do not forget to save the change and invoke `sudo systemctl daemon-reload` to activate those changes
 With that when you start postgres the database will have access to db2 client shared object libraries and the clients environment, when it needs to load the db2_fdw shared object library later.

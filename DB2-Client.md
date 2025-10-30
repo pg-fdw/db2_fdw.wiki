@@ -3,7 +3,7 @@ It is assumed you have been able to source a legal copy of IBM DB2 Client. How t
 By the time of writing this article Client v11.1.4fp7_linuxx64_client.tar, the client archive file, was used. The installation was done on Oracle Linux 8.
 
 ### Preparation
-* download the client archive file to your home diretory on your linux system.
+* download the client archive file to your home directory on your linux system.
 * untar the archive file `tar xvf <filename>`
 
 ### Installation

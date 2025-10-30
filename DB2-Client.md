@@ -90,4 +90,66 @@ Now connect to that database `db2 connect to sample user db2inst1 using db2inst1
      SQL authorization ID   = DB2INST1
      Local database alias   = SAMPLE
 
+Issue `db2 list tables` to have the system present you all tables there are in that database:
+ 
+    db2 => list tables
+    
+    Table/View                      Schema          Type  Creation time             
+    ------------------------------- --------------- ----- --------------------------
+    ACT                             DB2INST1        T     2025-04-21-16.43.15.865102
+    ADEFUSR                         DB2INST1        S     2025-04-21-16.43.16.479839
+    BINTYPES                        DB2INST1        T     2025-09-29-18.53.45.691633
+    CATALOG                         DB2INST1        T     2025-04-21-16.43.17.388287
+    CL_SCHED                        DB2INST1        T     2025-04-21-16.43.15.628162
+    CUSTOMER                        DB2INST1        T     2025-04-21-16.43.17.319329
+    DEPARTMENT                      DB2INST1        T     2025-04-21-16.43.15.645780
+    DEPT                            DB2INST1        A     2025-04-21-16.43.15.680002
+    EMP                             DB2INST1        A     2025-04-21-16.43.15.715224
+    EMPACT                          DB2INST1        A     2025-04-21-16.43.15.864138
+    EMPLOYEE                        DB2INST1        T     2025-04-21-16.43.15.680549
+    EMPMDC                          DB2INST1        T     2025-04-21-16.43.16.677861
+    EMPPROJACT                      DB2INST1        T     2025-04-21-16.43.15.851979
+    EMP_ACT                         DB2INST1        A     2025-04-21-16.43.15.864675
+    EMP_PHOTO                       DB2INST1        T     2025-04-21-16.43.15.715682
+    EMP_RESUME                      DB2INST1        T     2025-04-21-16.43.15.755737
+    INVENTORY                       DB2INST1        T     2025-04-21-16.43.17.302194
+    IN_TRAY                         DB2INST1        T     2025-04-21-16.43.15.892459
+    NUMERICTYPES                    DB2INST1        T     2025-09-18-16.45.47.173716
+    ORG                             DB2INST1        T     2025-04-21-16.43.15.900086
+    PRODUCT                         DB2INST1        T     2025-04-21-16.43.17.265086
+    PRODUCTSUPPLIER                 DB2INST1        T     2025-04-21-16.43.17.448112
+    PROJ                            DB2INST1        A     2025-04-21-16.43.15.827885
+    PROJACT                         DB2INST1        T     2025-04-21-16.43.15.828373
+    PROJECT                         DB2INST1        T     2025-04-21-16.43.15.792766
+    PURCHASEORDER                   DB2INST1        T     2025-04-21-16.43.17.353509
+    SALES                           DB2INST1        T     2025-04-21-16.43.15.914631
+    STAFF                           DB2INST1        T     2025-04-21-16.43.15.908331
+    STAFFG                          DB2INST1        T     2025-04-21-16.43.16.391198
+    SUPPLIERS                       DB2INST1        T     2025-04-21-16.43.17.419644
+    TIMETYPES                       DB2INST1        T     2025-09-19-17.20.02.874667
+    TM2ACCT                         DB2INST1        T     2025-10-23-14.04.37.346307
+    VACT                            DB2INST1        V     2025-04-21-16.43.15.931844
+    VASTRDE1                        DB2INST1        V     2025-04-21-16.43.15.940904
+    VASTRDE2                        DB2INST1        V     2025-04-21-16.43.15.943446
+    VDEPMG1                         DB2INST1        V     2025-04-21-16.43.15.936272
+    VDEPT                           DB2INST1        V     2025-04-21-16.43.15.922698
+    VEMP                            DB2INST1        V     2025-04-21-16.43.15.930033
+    VEMPDPT1                        DB2INST1        V     2025-04-21-16.43.15.938659
+    VEMPLP                          DB2INST1        V     2025-04-21-16.43.15.956721
+    VEMPPROJACT                     DB2INST1        V     2025-04-21-16.43.15.934442
+    VFORPLA                         DB2INST1        V     2025-04-21-16.43.15.951618
+    VHDEPT                          DB2INST1        V     2025-04-21-16.43.15.929177
+    VM2ACCT                         DB2INST1        V     2025-10-23-14.05.03.618399
+    VPHONE                          DB2INST1        V     2025-04-21-16.43.15.955629
+    VPROJ                           DB2INST1        V     2025-04-21-16.43.15.930843
+    VPROJACT                        DB2INST1        V     2025-04-21-16.43.15.933088
+    VPROJRE1                        DB2INST1        V     2025-04-21-16.43.15.945428
+    VPSTRDE1                        DB2INST1        V     2025-04-21-16.43.15.948198
+    VPSTRDE2                        DB2INST1        V     2025-04-21-16.43.15.950096
+    VSTAFAC1                        DB2INST1        V     2025-04-21-16.43.15.952872
+    VSTAFAC2                        DB2INST1        V     2025-04-21-16.43.15.954137
+    
+      52 record(s) selected.
+
+You may notice less tables on your system. That is because we have already added a few more to cover some otherwise not used data types.
 The system now is ready to use db2_fdw with postgres.

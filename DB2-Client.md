@@ -19,6 +19,9 @@ You should be able to locate the client code in `/opt/ibm/db2/V11.1`, if you cho
 You should be able to locate a folder /var/lib/pgsql/sqllib as well as a file /var/lib/pgsql/.profile, now.
 * ensure .profile gets executed when logging on to user postgres, wich has been done by adding it to .bash_profile
 When .profile gets executed it will establish the environment for the user postgres to use db2 command line utility
+* For further configuration (e.g. [issue #23 "decimal separator"](https://github.com/Living-Mainframe/db2_fdw/issues/23)) of the DB2 client please check IBM manuals:
+  * [DB2 Client V11.5.*](https://www.ibm.com/docs/en/db2/11.5.x?topic=odbc-cliodbc-configuration-keywords)
+  * [DB2 Client V12.1.*](https://www.ibm.com/docs/en/db2/12.1.x?topic=odbc-cliodbc-configuration-keywords)
 
 ### Postgres enhancements
 * to ensure postgres database engine is able to locate required shared object libraries and knows some crutial environment variables, we copied `/usr/lib/systemd/system/postgresql-xx.service` to `/etc/systemd/system` and modified it

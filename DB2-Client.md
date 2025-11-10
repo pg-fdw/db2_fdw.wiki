@@ -32,6 +32,7 @@ When .profile gets executed it will establish the environment for the user postg
         Environment=DB2_HOME=/var/lib/pgsql/sqllib
         Environment=DB2LIB=/var/lib/pgsql/sqllib/lib
         Environment=PATH=/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/usr/pgsql-xx/bin:/var/lib/pgsql/sqllib/bin:/var/lib/pgsql/sqllib/adm:/var/lib/pgsql/sqllib/misc:/var/lib/pgsql/sqllib/gskit/bin
+        Environment=DB2CLIINIPATH=/var/lib/pgsql/sqllib/cfg/db2cli.ini
 
 * do not forget to save the change and invoke `sudo systemctl daemon-reload` to activate those changes
 With that when you start postgres the database will have access to db2 client shared object libraries and the clients environment, when it needs to load the db2_fdw shared object library later.

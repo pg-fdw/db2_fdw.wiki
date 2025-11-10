@@ -164,7 +164,7 @@ Your DB2 may be configured differently. There is a way to force the decimal sepa
     [COMMON]
     Trace=1
     TracePathName=/path/to/tracefile.log
-    Patch2=15
+    Patch2="15"
     
     ; Database-specific settings
     [SAMPLE]

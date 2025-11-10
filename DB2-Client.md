@@ -163,7 +163,12 @@ Your DB2 may be configured differently. There is a way to force the decimal sepa
     ; Common settings applicable to all connections
     [COMMON]
     Trace=1
-    TracePathName=/path/to/tracefile.log
+    TraceFlushOnError=1
+    TraceFlush=1
+    TracePathName=/var/lib/pgsql/18/data/log
+    TraceFileName=/var/lib/pgsql/18/data/log/db2cli.log
+    TraceTime=1
+    TraceTimestamp=3
     Patch2="15"
     
     ; Database-specific settings

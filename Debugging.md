@@ -1,4 +1,6 @@
 ### db2_fdw diagnostic outputs
+I am a strong believer, that during normal operation a normal log file should remain empty, unless there is a condition raised worth logging.
+
 The code uses different debug levels (debug1,2,3,4,5) for different details on diagnostics.
 Use `set log_min_messages=<debuglevel>;` to temporarily activate that level when interacting on the psql console.
 
@@ -35,8 +37,7 @@ The lowest debug level is used primarily to generate an entry/exit function trac
 2025-11-10 16:10:38.335 CET [572901] DEBUG:  < db2CheckErr - returns: 0
 2025-11-10 16:10:38.717 CET [572901] DEBUG:    connect to database(SAMPLE) - rc: 0, hdbc: 1
 ```
-
-Important information is also printed on that level, as is apparent on the previous log excerpt.
+Whereever feasible parameters received as well as return values produced are documented as well.
 
 #### debug2
 The second level of debugging is delivering the majority of output. This level already should enable to trace values calculated within functions.

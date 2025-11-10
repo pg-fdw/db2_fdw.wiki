@@ -155,3 +155,20 @@ Issue `db2 list tables` to have the system present you all tables there are in t
 
 You may notice less tables on your system. That is because we have already added a few more to cover some otherwise not used data types.
 The system now is ready to use db2_fdw with postgres.
+
+### DB2 Client configuration using db2cli.ini
+Depending on your locale definitions in your DB2 database and within PostgreSQL, you may encounter issues, particularly in the representation of decimal numbers. PostgreSQL will expect the decimal separator to be either a decimal point or komma, depending on its locale configuration.
+Your DB2 may be configured differently. There is a way to force the decimal separator to be a decimal point within the db2cli.ini. If you need the decimal separator to be a decimal point set Patch2 to 15 in db2cli.ini.
+
+    ; Common settings applicable to all connections
+    [COMMON]
+    Trace=1
+    TracePathName=/path/to/tracefile.log
+    Patch2=15
+    
+    ; Database-specific settings
+    [SAMPLE]
+    Database=SAMPLE
+    Protocol=TCPIP
+    Hostname=db2.mydomain.org
+    Port=25010

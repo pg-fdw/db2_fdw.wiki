@@ -40,12 +40,12 @@ With that when you start postgres the database will have access to db2 client sh
 ### DB2 preparations
 While logged on to user postgres on your system, run these commands to prepare access to a remote DB2 database. In our case we used a DB2 V12.1 on Oracle Linux 8.
 
-    db2 catalog tcpip node <nodename> host <ip or hostname> server <portnumber>
+    db2 catalog tcpip node <nodename> remote <ip or hostname> server <portnumber>
     db2 catalog database <dbname> at node <nodename>
 
 For example
 
-     db2 catalog tcpip node DB2 host db2.mydomain.org server 25010
+     db2 catalog tcpip node DB2 remote db2.mydomain.org server 25010
      db2 catalog database SAMPLE at node DB2
     
 Check your node by issuing `db2 list node directory` and the output should look like:

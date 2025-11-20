@@ -27,5 +27,5 @@
 | BOOLEAN                       | SQL_BOOLEAN        | boolean             |
 
 PG restrictions:
-- "text" columns have a limitation to a size of 2GB, whereas DB2 LOB columns may be able to exceed that limit.
+- "text" and "bytea" columns have a limitation to a size of 1GB, whereas DB2 LOB columns may be able to exceed that limit.
 - "float" is able to host DB2 DECFLOAT values but only up to DECFLOAT 16. DECFLOAT 34 is not supported in PG float.

@@ -15,7 +15,7 @@ You should be able to locate the client code in `/opt/ibm/db2/V11.1`, if you cho
 
 ### Configuration
 * navigate to `/opt/ibm/db2/V11.1/instance`
-* run command `sudo ./db2ictr -s client postgres`, which will create an instance in the user postgres home directory (/var/lib/pgsql)
+* run command `sudo ./db2ictrt-s client postgres`, which will create an instance in the user postgres home directory (/var/lib/pgsql)
 You should be able to locate a folder /var/lib/pgsql/sqllib as well as a file /var/lib/pgsql/.profile, now.
 * ensure .profile gets executed when logging on to user postgres, wich has been done by adding it to .bash_profile
 When .profile gets executed it will establish the environment for the user postgres to use db2 command line utility
